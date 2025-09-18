@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvar Alam - Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+            color: #1e293b; /* Dark slate text */
+        }
+        .nav-link {
+            transition: color 0.3s ease, transform 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #3b82f6; /* Blue-500 */
+            transform: translateY(-2px);
+        }
+        .hero-bg {
+            background-color: #ffffff;
+        }
+        .section-bg {
+            background-color: #ffffff;
+        }
+        .service-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .skill-badge {
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .skill-badge:hover {
+            transform: scale(1.1);
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+        /* Mobile menu toggle animation */
+        .hamburger {
+            cursor: pointer;
+            padding: 15px;
+            display: block;
+        }
+        .hamburger-line {
+            width: 30px;
+            height: 3px;
+            background-color: #1e293b;
+            display: block;
+            margin: 6px auto;
+            transition: all 0.3s ease-in-out;
+        }
+        #mobile-menu.hidden {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+        #mobile-menu:not(.hidden) {
+            max-height: 500px; /* Adjust as needed */
+            transition: max-height 0.5s ease-in;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">MyPortfolio</a>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="nav-link text-gray-600">About</a>
+                <a href="#skills" class="nav-link text-gray-600">Skills</a>
+                <a href="#projects" class="nav-link text-gray-600">Projects</a>
+                <a href="#contact" class="nav-link bg-blue-500 text-white px-4 py-2 rounded-full hover:bg-blue-600 hover:text-white transform-none">Contact Me</a>
+            </div>
+
+            <div class="md:hidden">
+                <button id="menu-btn" class="hamburger">
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                    <span class="hamburger-line"></span>
+                </button>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white">
+            <a href="#about" class="block py-2 px-4 text-sm hover:bg-gray-100">About</a>
+            <a href="#skills" class="block py-2 px-4 text-sm hover:bg-gray-100">Skills</a>
+            <a href="#projects" class="block py-2 px-4 text-sm hover:bg-gray-100">Projects</a>
+            <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-100">Contact Me</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero-bg py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <div class="max-w-4xl mx-auto">
+                    <img src="https://placehold.co/150x150/3b82f6/ffffff?text=SA" alt="Sarvar Alam" class="w-40 h-40 md:w-48 md:h-48 rounded-full mx-auto mb-6 shadow-xl border-4 border-white">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-800 leading-tight">Hi, I'm Sarvar Alam</h1>
+                    <p class="mt-4 text-lg md:text-xl text-gray-600">A passionate <span id="typed-text" class="text-blue-500 font-semibold"></span> creating modern web applications.</p>
+                    <div class="mt-8 flex justify-center space-x-4">
+                        <a href="https://leetcode.com/u/gAO3OVqOaC/" target="_blank" class="text-gray-600 hover:text-blue-500 transition-colors"><i class="fas fa-code fa-2x"></i></a>
+                        <a href="https://www.linkedin.com/in/sarvar-alam-61217a258/" target="_blank" class="text-gray-600 hover:text-blue-500 transition-colors"><i class="fab fa-linkedin fa-2x"></i></a>
+                    </div>
+                    <div class="mt-10 flex justify-center gap-4">
+                        <a href="#projects" class="inline-block bg-blue-500 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-600 transition-all duration-300 transform hover:scale-105">View My Work</a>
+                        <a href="sarvar alam resume (2).pdf" target="_blank" class="inline-block bg-gray-700 text-white font-semibold px-8 py-3 rounded-full hover:bg-gray-800 transition-all duration-300 transform hover:scale-105">Download Resume</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-20 section-bg">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">About Me</h2>
+                <div class="flex flex-col md:flex-row items-center gap-10">
+                    <div class="md:w-1/3" data-aos="fade-right">
+                        <img src="my photo.png" alt="About Me Image" class="rounded-lg shadow-lg w-full">
+                    </div>
+                    <div class="md:w-2/3" data-aos="fade-left">
+                        <p class="text-lg text-gray-700 mb-4">
+                            Hello! I'm Sarvar, a developer with a passion for building beautiful and functional websites. My journey into web development started a few years ago, and since then, I've been honing my skills in front-end and back-end technologies.
+                        </p>
+                        <p class="text-lg text-gray-700 mb-4">
+                            I specialize in JavaScript and have professional experience working with frameworks like React and Vue. I enjoy turning complex problems into simple, elegant solutions.
+                        </p>
+                        <p class="text-lg text-gray-700">
+                            When I'm not coding, you can find me exploring the latest tech trends, contributing to open-source projects, or enjoying a good cup of coffee.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">What I Do</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="service-card text-center bg-white p-8 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="100">
+                        <div class="text-blue-500 mb-4">
+                            <i class="fas fa-code fa-3x"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Frontend Development</h3>
+                        <p class="text-gray-600">I build responsive and interactive user interfaces using modern frameworks like React and Vue.js to deliver a seamless user experience.</p>
+                    </div>
+                    <div class="service-card text-center bg-white p-8 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="200">
+                        <div class="text-blue-500 mb-4">
+                            <i class="fas fa-server fa-3x"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Backend Development</h3>
+                        <p class="text-gray-600">I develop robust and scalable server-side applications and APIs using Node.js, Express, and databases like MongoDB.</p>
+                    </div>
+                    <div class="service-card text-center bg-white p-8 rounded-lg shadow-md" data-aos="fade-up" data-aos-delay="300">
+                        <div class="text-blue-500 mb-4">
+                            <i class="fas fa-pencil-ruler fa-3x"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">UI/UX Design</h3>
+                        <p class="text-gray-600">I create intuitive and visually appealing designs with a focus on user-centered principles, often using tools like Figma.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="skills" class="py-20 section-bg">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">My Skills</h2>
+                <div class="max-w-4xl mx-auto flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="100">
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-html5 mr-2"></i>HTML5</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-css3-alt mr-2"></i>CSS3 & Tailwind</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-js-square mr-2"></i>JavaScript (ES6+)</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-react mr-2"></i>React</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-vuejs mr-2"></i>Vue.js</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-node-js mr-2"></i>Node.js</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fas fa-database mr-2"></i>Express</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fas fa-leaf mr-2"></i>MongoDB</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-python mr-2"></i>Python</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-git-alt mr-2"></i>Git & GitHub</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fas fa-bolt mr-2"></i>REST APIs</span>
+                    <span class="skill-badge bg-blue-100 text-blue-800 text-sm font-medium px-4 py-2 rounded-full flex items-center"><i class="fab fa-figma mr-2"></i>Figma</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12" data-aos="fade-up">Featured Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="card bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                        <img src="project_1.png" alt="E-commerce Platform Project" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col h-full">
+                            <h3 class="text-xl font-bold mb-2">E-commerce Platform</h3>
+                            <p class="text-gray-700 mb-4 flex-grow">A full-featured e-commerce website built with the MERN stack. Includes product listings, cart, and checkout functionality.</p>
+                            <div class="mb-4">
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">React</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">Node.js</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">MongoDB</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-4 border-t border-gray-200">
+                                <a href="#" class="text-blue-500 hover:underline">View Demo</a>
+                                <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-github fa-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                        <img src="project2.png" alt="Task Management App Project" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col h-full">
+                            <h3 class="text-xl font-bold mb-2">Task Management App</h3>
+                            <p class="text-gray-700 mb-4 flex-grow">A collaborative task management tool built with Vue.js and Firebase. Features real-time updates and user authentication.</p>
+                             <div class="mb-4">
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">Vue.js</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">Firebase</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">Tailwind CSS</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-4 border-t border-gray-200">
+                                <a href="#" class="text-blue-500 hover:underline">View Demo</a>
+                                <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-github fa-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card bg-white rounded-lg shadow-md overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                        <img src="project_3.png" alt="Portfolio Website Template Project" class="w-full h-56 object-cover">
+                        <div class="p-6 flex flex-col h-full">
+                            <h3 class="text-xl font-bold mb-2">Portfolio Website Template</h3>
+                            <p class="text-gray-700 mb-4 flex-grow">A responsive and modern portfolio template designed with Tailwind CSS and vanilla JavaScript, just like this one!</p>
+                             <div class="mb-4">
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">HTML5</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">Tailwind CSS</span>
+                                <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">JavaScript</span>
+                            </div>
+                            <div class="flex justify-between items-center mt-auto pt-4 border-t border-gray-200">
+                                <a href="#" class="text-blue-500 hover:underline">View Demo</a>
+                                <a href="#" class="text-gray-600 hover:text-blue-500"><i class="fab fa-github fa-lg"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-20 section-bg">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold mb-4">Get In Touch</h2>
+                    <p class="text-lg text-gray-700 mb-8">
+                        I'm currently open to new opportunities and collaborations. Have a question or want to work together? Feel free to send me a message!
+                    </p>
+                    
+                    <form action="https://formsubmit.co/sarvar.ibn.mahmood@gmail.com" method="POST" class="text-left space-y-6">
+                        <div>
+                            <label for="name" class="sr-only">Your Name</label>
+                            <input type="text" name="name" id="name" placeholder="Your Name" required class="w-full p-4 text-gray-800 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="email" class="sr-only">Your Email</label>
+                            <input type="email" name="email" id="email" placeholder="Your Email" required class="w-full p-4 text-gray-800 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label for="message" class="sr-only">Your Message</label>
+                            <textarea name="message" id="message" rows="5" placeholder="Your Message" required class="w-full p-4 text-gray-800 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="inline-block bg-blue-500 text-white font-semibold px-8 py-3 rounded-full hover:bg-blue-600 transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-paper-plane mr-2"></i> Send Message
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+        </main>
+
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <div class="mb-4">
+                 <a href="https://leetcode.com/u/gAO3OVqOaC/" target="_blank" class="text-gray-400 hover:text-white mx-2 transition-colors"><i class="fas fa-code fa-lg"></i></a>
+                 <a href="https://www.linkedin.com/in/sarvar-alam-61217a258/" target="_blank" class="text-gray-400 hover:text-white mx-2 transition-colors"><i class="fab fa-linkedin fa-lg"></i></a>
+            </div>
+            <p>&copy; 2024 Sarvar Alam. All rights reserved.</p>
+        </div>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuBtn = document.getElementById('menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const navLinks = document.querySelectorAll('#mobile-menu a');
+
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when a link is clicked
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Initialize Animate on Scroll
+            AOS.init({
+                duration: 800, // values from 0 to 3000, with step 50ms
+                once: true, // whether animation should happen only once - while scrolling down
+            });
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            var options = {
+                strings: ['Web Developer.', 'UI/UX Enthusiast.', 'Problem Solver.', 'Creator.'],
+                typeSpeed: 50,
+                backSpeed: 25,
+                backDelay: 1500,
+                startDelay: 500,
+                loop: true,
+            };
+
+            var typed = new Typed('#typed-text', options);
+        });
+    </script>
+</body>
+</html>
